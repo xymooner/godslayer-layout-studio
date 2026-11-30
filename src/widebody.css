@@ -1,0 +1,90 @@
+.wb-studio { display:grid; gap:14px; }
+.wb-heading,.wb-subhead,.wb-drawing-head,.wb-editor-foot,.wb-driveline { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px 14px; }
+.wb-heading h2 { font-size:clamp(1.35rem,2vw,1.85rem); margin:0; line-height:1.25; }
+.wb-heading .micro { color:var(--rust); }
+.wb-editing { margin:5px 0 0; font:650 .88rem var(--sans); color:#285851; }
+.wb-picker { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px 12px; }
+.wb-picker>.button { min-height:30px; padding:4px 9px; font-size:.78rem; }
+.wb-legacy { color:var(--muted); font-size:.76rem; }
+.wb-legacy summary { cursor:pointer; }
+.wb-legacy[open] .wb-switch { margin-top:5px; }
+.wb-unavailable { margin:0; color:var(--rust); }
+.wb-switch { display:flex; background:#e9ece4; border:1px solid var(--line); border-radius:4px; padding:3px; gap:2px; }
+.wb-switch button { font:650 .8rem var(--sans); padding:6px 10px; border:1px solid transparent; border-radius:2px; background:transparent; }
+.wb-switch button[aria-pressed=true] { background:#213234; color:#fffdf7; }
+.wb-grid { display:grid; grid-template-columns:minmax(0,1.22fr) minmax(300px,.9fr); gap:14px; align-items:start; }
+.wb-drawing { min-width:0; border:1px solid #aebbb2; border-radius:5px; overflow:hidden; background:var(--surface); }
+.wb-drawing-head { padding:10px 16px; }
+.wb-studio h3 { margin:0; font-size:1.02rem; line-height:1.35; }
+.wb-drawing-head span { color:var(--muted); font:600 .74rem var(--mono); }
+.wb-drawing svg { background:#14232b; display:block; width:100%; height:auto; }
+.wb-key { display:flex; flex-wrap:wrap; gap:6px 17px; padding:8px 13px; background:#203138; color:#dce0dc; border-top:1px solid #33474d; font-size:.69rem; }
+.wb-key span { display:flex; align-items:center; gap:5px; }
+.wb-key span:before { content:''; display:inline-block; width:15px; border-top:2px solid; }
+.wb-k-original:before { border-color:#d5dada!important; border-top-style:dashed!important; }
+.wb-k-arch:before { border-color:#68dcd2!important; }.wb-k-tire:before { border-color:#f8bc80!important; }
+.wb-gap-pair { display:grid; grid-template-columns:1fr 1fr; padding:12px 0; }
+.wb-gap-pair>div { display:grid; grid-template-columns:minmax(0,1fr); padding:0 clamp(12px,1.5vw,22px); gap:2px; }
+.wb-gap-pair>div+div { border-left:1px solid var(--line); }
+.wb-gap-pair small,.wb-gap-pair span { font-size:.71rem; color:var(--muted); }
+.wb-gap-pair strong { font:650 clamp(1.1rem,2.2vw,1.7rem)/1.15 var(--mono); color:#27665f; letter-spacing:-.05em; }
+.wb-gap-pair [data-state=outside] strong,.wb-gap-pair [data-state=outside] span { color:#a54020; }
+.wb-gap-pair [data-state=flush] strong { color:#825a20; }
+.wb-editor,.wb-readout { padding:clamp(13px,1.5vw,21px); }
+.wb-subhead>small,.wb-editor small,.wb-output small,.wb-method { color:var(--muted); }
+.wb-subhead>small { font:600 .74rem var(--mono); }
+.wb-inputs,.wb-output { width:100%; border-collapse:collapse; table-layout:fixed; margin:9px 0; }
+.wb-inputs th,.wb-output th { text-align:left; color:var(--muted); font-size:.76rem; font-weight:550; }
+.wb-inputs th:first-child { width:42%; }
+.wb-inputs thead th { padding:3px 3px 6px; }
+.wb-inputs tbody :is(th,td) { border-top:1px solid #dee2d9; padding:5px 3px; }
+.wb-inputs input,.wb-secondary input,.wb-secondary select { width:100%; padding:4px 7px; font-size:.85rem; }
+.wb-secondary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding-top:7px; border-top:1px solid var(--line); }
+.wb-secondary label { font-size:.75rem; font-weight:550; color:var(--muted); }
+.wb-secondary select,.wb-secondary input { display:block; margin-top:3px; }
+.wb-field-scope,.wb-inherit { font:500 .67rem var(--sans); line-height:1.3; }
+.wb-field-scope { display:inline-block; margin:3px 5px 0 0; color:var(--muted); }
+.wb-inherit { padding:2px 0; color:#285851; text-decoration:underline; border:0; background:transparent; cursor:pointer; }
+.wb-track-deltas { display:grid; gap:4px; margin-top:12px; background:#edf3ed; color:#23564e; border-left:3px solid #4a8072; padding:8px 11px; }
+.wb-track-deltas strong { font-size:.79rem; }
+.wb-track-deltas>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px; }
+.wb-track-deltas b { font-size:.72rem; font-weight:550; }
+.wb-track-deltas span { font:600 .76rem var(--mono); }
+.wb-experiment { margin:10px 0; display:grid; gap:5px; }
+.wb-experiment>div { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.wb-experiment b { font-size:.72rem; font-weight:600; margin-right:4px; color:var(--muted); }
+.wb-experiment .button { font-size:.73rem; min-height:28px; padding:3px 8px; }
+.wb-editor-foot { padding-top:8px; border-top:1px solid var(--line); justify-content:flex-start; gap:6px; }
+.wb-editor-foot .button { padding:4px 9px; font-size:.73rem; min-height:28px; }
+.wb-editor-foot small { font-size:.7rem; }
+.wb-readout .micro { margin-bottom:2px; }
+.wb-condition { font-size:.8rem; margin:8px 0 5px; color:var(--muted); }
+.wb-output th:first-child { width:46%; }.wb-output :is(th,td) { padding:4px; }
+.wb-output :is(th,td):not(:first-child) { text-align:right; }
+.wb-output tbody :is(th,td) { border-top:1px solid var(--line); }
+.wb-output td { font:620 .87rem var(--mono); }
+.wb-output small { font:500 .65rem var(--mono); }
+.wb-driveline { padding-top:7px; border-top:1px solid var(--line); justify-content:flex-start; gap:5px 23px; font-size:.75rem; color:var(--muted); }
+.wb-driveline b { color:var(--ink); font:650 .78rem var(--mono); }
+[data-wb-warning] { margin:6px 0 0; font-size:.75rem; color:var(--rust); }
+.wb-method { font-size:.8rem; }
+.wb-shaft-note { margin:5px 0 0; font-size:.74rem; color:var(--muted); }
+.wb-method summary { font-weight:650; }
+.wb-method p { margin:6px 0; }
+@media(max-width:760px) {
+  .wb-grid { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .wb-studio { gap:10px; }
+  .wb-editor { grid-row:1; }
+  .wb-experiment { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .wb-experiment>div { gap:4px; }
+  .wb-inputs tbody :is(th,td) { padding-block:4px; }
+}
+@media(max-width:460px) {
+  .wb-heading { align-items:flex-start; }
+  .wb-picker { justify-content:flex-start; }
+  .wb-switch button { padding:5px 7px; font-size:.72rem; }
+  .wb-experiment { grid-template-columns:minmax(0,1fr); }
+  .wb-key { gap:5px 9px; padding:6px 9px; }
+  .wb-gap-pair small,.wb-gap-pair span { font-size:.66rem; }
+  .wb-editor,.wb-readout { padding:11px; }
+}

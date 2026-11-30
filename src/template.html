@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141e25">
+<title>弑神计划 · 车辆布局设计台 · V2</title>
+<style>{{INLINE:design.css}}</style><style>{{INLINE:dynamics.css}}</style>
+<style>{{INLINE:powertrain.css}}</style><style>{{INLINE:packaging.css}}</style><style>{{INLINE:widebody.css}}</style><style>{{INLINE:vehicle.css}}</style><style>{{INLINE:mods.css}}</style><style>{{INLINE:architecture.css}}</style><style>{{INLINE:comparison.css}}</style><style>{{INLINE:sensitivity.css}}</style><style>{{INLINE:validation-record.css}}</style><style>{{INLINE:i18n.css}}</style></head>
+<body>
+<header class="mast"><div class="brand"><span class="brand-mark" aria-hidden="true">G<span>/</span></span><span class="wordmark">GODSLAYER</span></div><div class="top-actions"><div id="languageToggle" role="group" aria-label="界面语言 / Language" data-i18n-skip><button type="button" data-locale="zh-CN" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-locale="en" lang="en" aria-pressed="false">English</button></div><button id="garageShortcut" class="button quiet">版本车库</button><button id="save" class="button primary">＋ 保存版本</button></div></header>
+<main class="frame">
+<section class="intro"><div><div class="eyebrow">GODSLAYER &nbsp; / &nbsp; V2</div><h1>弑神计划<span class="title-slash"> / </span><span class="title-light">布局设计台</span></h1><p class="lede">选定自己的驱动布局，比较移植前后的三维质心、轴荷与轮荷。</p></div><div class="intro-meta vehicle-identity"><span>试验对象</span><strong id="vehicleName">207 两厢</strong><small id="vehicleMeta">2010 · 东风标致</small><button type="button" id="changeVehicle" class="button quiet">更换或编辑车辆</button></div></section>
+<div class="toolbar"><nav class="tabs" aria-label="工作区"><button id="studioTab" aria-selected="true">布局对比</button><button id="archTab" aria-selected="false">原车与移植</button><button id="vehicleTab" aria-selected="false">车辆档案</button><button id="modsTab" aria-selected="false">改装前后</button><button id="widebodyTab" aria-selected="false">轮距与宽体</button><button id="packagingTab" aria-selected="false">后轴对齐</button><button id="powerTab" aria-selected="false">动力总成</button><button id="dynamicsTab" aria-selected="false">制动与轮荷</button><button id="garageTab" aria-selected="false">版本车库 <span id="garageCount">0</span></button></nav><span class="edit-status" id="draftStatus">当前草稿</span></div>
+<section id="archView" aria-label="原车与移植布局及三维质心"></section>
+<section id="vehicleView" aria-label="车辆档案" hidden></section>
+<section id="modsView" aria-label="同车改装前后对照" hidden></section>
+<section id="widebodyView" aria-label="轮距与宽体设计" hidden></section>
+<section id="packagingView" aria-label="后轴对齐与动力总成净空" hidden></section>
+<section id="dynamicsView" aria-label="制动与轮荷实验" hidden></section>
+<div id="studioView" hidden>
+<section id="powerPane" aria-label="动力总成布置"></section><section class="comparison" aria-label="两个布局的实时读数" id="cars"></section>
+<div id="comparisonEditor"></div>
+<section class="work-grid" id="powerEditor">
+<article class="panel editor"><div class="panel-heading"><div><div class="micro">COMPONENT EDITOR</div><h2>部件参数</h2></div><select id="layoutSelect" aria-label="编辑布局"><option value="ff">A · 前置前驱</option><option value="mr" selected>B · 中置后驱</option></select></div>
+<div class="component-list" id="parts" aria-label="选择部件"></div>
+<div class="fields inputs" id="fields"></div>
+<div class="wheel-field"><label for="wheelbase">轴距 <small>mm</small></label><input id="wheelbase" type="number" min="1800" max="3400" step="any" inputmode="decimal"><button class="button quiet" id="wheelGeometry">调轮距与宽体</button></div>
+<p class="field-hint">可直接拖动车图中的部件，也可输入坐标。前轴为 x = 0，向车尾为正。y 从车身中心线起算，向车辆右侧为正。</p>
+</article>
+<article class="panel readout"><div class="panel-heading"><div><div class="micro">DELTA ANALYSIS</div><h2>布局差值</h2></div><span class="pill">B − A</span></div><table class="result-table"><thead><tr><th>指标</th><th>当前差值</th></tr></thead><tbody id="deltaBody"></tbody></table><p id="insight" class="insight"></p></article>
+</section>
+<details class="model-note"><summary>模型、数据来源与可验证范围</summary><div class="model-content">
+<p>「布局对比」中 A 为原车，B 为对照。B 默认沿用 A 的轴距，填入 B 的轴距即可单独调整。车图是平面示意，图标位置代表部件质心。通用初值将动力总成的 210 kg 拆成发动机 150 kg、变速箱 45 kg、主减与差速器 15 kg。可在部件参数中替换质量、位置和回转半径。</p><p id="presetSource">207 预设采用国产 2010 款两厢 1.4L 手动的公开轴距 2,450 mm。<a href="https://db.auto.sina.cn/car/4521/" target="_blank" rel="noopener">车型参数 ↗</a></p>
+<p>「改装前后」以同一方案作基准，可单独考察宽体或簧下质量。横置和纵置表示曲轴方向；切换时变速箱按所选方案重新定位。车身与固定件合并了各独立条目以外的余量。在「布局对比」中改变轴距，后轴及以其为基准的动力总成会随之后移或前移，传动轴按连接位置重新计算。手动输入的部件坐标优先。</p>
+<p><b>平地静载</b>　总质量 M = Σmᵢ，纵向质心 x̄ = Σmᵢxᵢ / M，横向同理。后轴等效质量 = Mx̄ / L，前轴取余量。乘以重力加速度可换算为支撑力。</p>
+<p><b>横摆惯量</b>　I<sub>z</sub> = Σmᵢ[kᵢ² + (xᵢ − x̄)² + (yᵢ − ȳ)²]，计算时长度换算成米。kᵢ 是该部件绕自身质心竖轴的回转半径，表示质量在部件内部的分布。<a href="https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia" target="_blank" rel="noopener">平行轴定理 ↗</a></p>
+<p>「制动与轮荷」沿用 A、B 各自的部件质量及三维坐标。前、后桥条目分别代表每轴左右合计的等效簧下质量。轮胎、轮辋与随轮运动的制动件可计入这两项，转移质量时应同步调整车身余量以免重复计算。实际安装还需核对各部件的外廓、安装点与悬架行程。</p>
+</div></details></div>
+<section id="garageView" class="panel garage" hidden><div class="panel-heading"><div><div class="micro">DESIGN ARCHIVE</div><h2>版本车库</h2></div><button class="button" id="import">导入 JSON</button><input type="file" accept=".json,application/json" id="importFile" hidden></div><p class="field-hint">每个版本保存车辆档案、原车与移植布置、部件高度、单项改装设定、各侧底盘与宽体参数、共用制动工况、独立的旧 A/B 草案、后轴对齐尺寸及已锁定的实车称重记录。旧版文件载入 207 预设档案，并保留已修改的方案。</p><div class="version-list" id="versions"></div><button class="button quiet" id="exportDraft">导出当前草稿</button></section>
+<footer class="footer"><span>GODSLAYER</span><span>动力总成布置与四轮准静态模型 · V2</span></footer>
+</main>
+<dialog id="saveDialog"><form id="saveForm"><div class="micro">DESIGN ARCHIVE</div><h2>保存设计版本</h2><label>版本名称<input id="versionName" required maxlength="64" autocomplete="off"></label><label>本次设计取舍<textarea id="versionNote" maxlength="400" rows="3" placeholder="例如：保留 2,450 mm 轴距，单独改变动力总成位置。"></textarea></label><div class="dialog-actions"><button class="button" id="cancelSave" type="button">取消</button><button class="button primary" type="submit">保存版本</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>{{INLINE:model.js}}</script><script>{{INLINE:powertrain.js}}</script><script>{{INLINE:schematic.js}}</script><script>{{INLINE:load-model.js}}</script><script>{{INLINE:tire-model.js}}</script><script>{{INLINE:dynamics.js}}</script><script>{{INLINE:powertrain-ui.js}}</script><script>{{INLINE:packaging-model.js}}</script><script>{{INLINE:packaging-ui.js}}</script><script>{{INLINE:widebody-model.js}}</script><script>{{INLINE:widebody-ui.js}}</script><script>{{INLINE:vehicle-model.js}}</script><script>{{INLINE:vehicle-ui.js}}</script><script>{{INLINE:mods-model.js}}</script><script>{{INLINE:mods-ui.js}}</script><script>{{INLINE:architecture-model.js}}</script><script>{{INLINE:architecture-ui.js}}</script><script>{{INLINE:comparison-ui.js}}</script><script>{{INLINE:comparison-editor.js}}</script><script>{{INLINE:sensitivity-model.js}}</script><script>{{INLINE:sensitivity-ui.js}}</script><script>{{INLINE:validation-record.js}}</script><script>{{INLINE:studio.js}}</script>
+<script>{{INLINE:i18n.js}}</script>
+<script>{{INLINE:en-core.js}}</script>
+<script>{{INLINE:en-comparison.js}}</script>
+<script>{{INLINE:en-chassis.js}}</script>
+<script>{{INLINE:en-power.js}}</script>
+<script>window.GodslayerEnglish.start();</script>
+</body></html>

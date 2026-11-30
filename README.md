@@ -1,1 +1,35 @@
-# godslayer-layout-studio
+# Godslayer Layout Studio · 弑神计划车辆布局设计台
+
+一款可以离线使用的中英文车辆布局计算器。以 2010 年东风标致 207 两厢为起点，也可以建立自己的车辆档案。把原车设为 A、改装设为 B，观察换动力布局、加宽轮距或减轻簧下质量后，三维质心、前后轴荷和四轮轮荷如何变化。
+
+**[下载双语离线版 / Download the offline app](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/index.html)**
+
+### 从一个改动开始
+
+1. 下载上面的 HTML，用浏览器打开。右上角的 **中文 / English** 可以随时切换。
+2. 在「车辆档案」录入车型、轴距、前后轮距和已有的称重数据。在「布局对比」选择 A 和 B 的驱动布局，可比较 FF、FR、前置四驱和 MR。
+3. 想只试宽体，可以让 A、B 保持相同布局，把 B 的后轮距从 1,430 mm 调到 1,470 mm，再看「制动与轮荷」中的后轴内外轮。轮眉加宽量和轮距是两个独立输入。想试轻轮圈，可在「改装前后」只改簧下质量。
+4. 在「布局对比」查看估算参数的敏感性，再用「版本车库」保存方案或导出 JSON。草稿保存在当前浏览器，分享时可主动导出。
+
+### 模型边界
+
+制动与弯道工况给出准静态轮荷估算。动力总成、质心高度和车架等效刚度的输入会影响结果。敏感性分析展示所选估算范围内采样得到的变化，轮荷的变化不能直接换算成圈速。718 参考布置及其他尺寸的资料链接可在相应页面查看。
+
+### English
+
+Compare a stock car and a proposed modification, starting with the Peugeot 207 example or your own vehicle. The studio supports front-engine FWD, front-engine RWD and AWD, and mid-engine RWD. You can change engine orientation and component positions, isolate track width or unsprung mass, and compare center of gravity, axle loads, yaw inertia and quasi-static wheel loads under braking and cornering.
+
+Open the downloaded HTML in a browser and select **English** at the top right. To try one change, keep the same drivetrain in A and B, increase only B’s rear track by 40 mm, and inspect the inner and outer rear wheel loads. Use the sensitivity panel to see which estimated inputs matter. Save a version in the garage or export it as JSON to share.
+
+### 开发 / Development
+
+The standalone [index.html](index.html) includes its scripts and styles. Edit the modules and template in [src](src/), then use Node.js 18 or later. No package installation is required.
+
+```sh
+node build.mjs           # Rebuild the standalone index.html
+node build.mjs --check   # Check that the committed HTML matches the source
+node --test test/studio.test.cjs
+node build.mjs --site    # Generate static pages with direct workspace links in dist/
+```
+
+The model files cover component mass properties, drivetrain architecture, wheel loads, tire contact estimates and input sensitivity. Interface translations live in the four `src/en-*.js` dictionaries with `src/i18n.js` handling language switching.
