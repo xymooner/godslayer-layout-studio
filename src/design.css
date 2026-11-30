@@ -248,3 +248,19 @@ dialog p { margin: 8px 0 15px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.quick-guide {
+  margin: 0 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.quick-guide summary { padding: 8px 14px; font-weight: 650; }
+.quick-guide summary::marker { color: var(--rust); }
+.quick-guide-body { max-width: 92ch; padding: 0 14px 14px; font-size: .92rem; }
+.quick-guide-body p, .quick-guide-body dl { margin: 0 0 .7rem; }
+.quick-guide-body dt { margin-top: .45rem; font-weight: 700; }
+.quick-guide-body dd { margin: .1rem 0 .55rem; }
+.quick-guide-body a { overflow-wrap: anywhere; }
+html[lang="zh-CN"] .quick-guide [lang="en"],
+html[lang="en"] .quick-guide [lang="zh-CN"] { display: none; }

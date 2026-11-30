@@ -254,6 +254,22 @@ dialog p { margin: 8px 0 15px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.quick-guide {
+  margin: 0 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.quick-guide summary { padding: 8px 14px; font-weight: 650; }
+.quick-guide summary::marker { color: var(--rust); }
+.quick-guide-body { max-width: 92ch; padding: 0 14px 14px; font-size: .92rem; }
+.quick-guide-body p, .quick-guide-body dl { margin: 0 0 .7rem; }
+.quick-guide-body dt { margin-top: .45rem; font-weight: 700; }
+.quick-guide-body dd { margin: .1rem 0 .55rem; }
+.quick-guide-body a { overflow-wrap: anywhere; }
+html[lang="zh-CN"] .quick-guide [lang="en"],
+html[lang="en"] .quick-guide [lang="zh-CN"] { display: none; }
 </style><style>#dynamicsView { --dy-track:#d9e4df; --dy-surface:#f4f5ee; }
 .dy-scope { margin:0 0 16px; }
 .dy-context-nav,.dy-context-line { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px 12px; }
@@ -873,6 +889,27 @@ dialog p { margin: 8px 0 15px; color: var(--muted); }
 <header class="mast"><div class="brand"><span class="brand-mark" aria-hidden="true">G<span>/</span></span><span class="wordmark">GODSLAYER</span></div><div class="top-actions"><div id="languageToggle" role="group" aria-label="界面语言 / Language" data-i18n-skip><button type="button" data-locale="zh-CN" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-locale="en" lang="en" aria-pressed="false">English</button></div><button id="garageShortcut" class="button quiet">版本车库</button><button id="save" class="button primary">＋ 保存版本</button></div></header>
 <main class="frame">
 <section class="intro"><div><div class="eyebrow">GODSLAYER &nbsp; / &nbsp; V2</div><h1>弑神计划<span class="title-slash"> / </span><span class="title-light">布局设计台</span></h1><p class="lede">选定自己的驱动布局，比较移植前后的三维质心、轴荷与轮荷。</p></div><div class="intro-meta vehicle-identity"><span>试验对象</span><strong id="vehicleName">207 两厢</strong><small id="vehicleMeta">2010 · 东风标致</small><button type="button" id="changeVehicle" class="button quiet">更换或编辑车辆</button></div></section>
+<details class="quick-guide" data-i18n-skip>
+  <summary><span lang="zh-CN">使用指南 · 从一个改动开始</span><span lang="en">User guide · Start with one change</span></summary>
+  <div class="quick-guide-body" lang="zh-CN">
+    <p>第一次可以直接用 207 两厢示例。要用自己的车，点「车辆档案 → 新建车辆」。</p>
+    <dl>
+      <dt>想换轻轮圈</dt><dd>「改装前后 → 原车 → 只改簧下质量 → 示例 · 每轮减重 1 kg」。看「整车质量变化」：四只轮合计 −4 kg。</dd>
+      <dt>想试宽体</dt><dd>只加轮眉，选「改装前后 → 原车 → 只改宽体」。要把轮子往外移，进「布局对比」，复制 A 到 B 后点 B 卡「调轮距与宽体」，在后轴点「整轴 +40」。左右轮各外移 20 mm，再看单侧覆盖余量。复制前可先保存现有 B。</dd>
+      <dt>想换驱动布局</dt><dd>「布局对比」里让 A 保持原车，B 选前置后驱或前置四驱。先看前后轴占比，再点 B 卡「估算影响 ↓」看差值范围。要比较带刹入弯，点「布局差值」下的「调整 A、B 共用工况 ↗」。</dd>
+    </dl>
+    <a href="https://github.com/xymooner/godslayer-layout-studio/blob/main/docs/USER_GUIDE.zh-CN.md" target="_blank" rel="noopener">在 GitHub 阅读完整指南：算例、称重与方案分享 ↗</a>
+  </div>
+  <div class="quick-guide-body" lang="en">
+    <p>Start with the 207 hatchback example, or open Vehicle profile → New vehicle to enter your own car.</p>
+    <dl>
+      <dt>Try lighter wheels</dt><dd>Before and after → Stock → Unsprung mass only → Example · remove 1 kg per wheel. Read Vehicle mass change. Four wheels save 4 kg in total.</dd>
+      <dt>Try wider fenders or track</dt><dd>Use Before and after → Stock → Fenders only to widen the arches. To move the wheels outward, open Layout comparison, use Copy A to B, then choose Edit track and fenders on B. Click Full track +40 on the rear row. Each wheel moves out 20 mm. Read the coverage per side. Save your existing B first if needed.</dd>
+      <dt>Compare a drivetrain swap</dt><dd>In Layout comparison, keep A stock and choose front-engine RWD or AWD for B. Read the axle shares, then use Estimate sensitivity ↓ on B to see the range. Choose Edit the shared operating conditions ↗ below the differences to try braking in a turn.</dd>
+    </dl>
+    <a href="https://github.com/xymooner/godslayer-layout-studio/blob/main/docs/USER_GUIDE.en.md" target="_blank" rel="noopener">Read the full guide on GitHub, with worked examples, scale readings and sharing ↗</a>
+  </div>
+</details>
 <div class="toolbar"><nav class="tabs" aria-label="工作区"><button id="studioTab" aria-selected="true">布局对比</button><button id="archTab" aria-selected="false">原车与移植</button><button id="vehicleTab" aria-selected="false">车辆档案</button><button id="modsTab" aria-selected="false">改装前后</button><button id="widebodyTab" aria-selected="false">轮距与宽体</button><button id="packagingTab" aria-selected="false">后轴对齐</button><button id="powerTab" aria-selected="false">动力总成</button><button id="dynamicsTab" aria-selected="false">制动与轮荷</button><button id="garageTab" aria-selected="false">版本车库 <span id="garageCount">0</span></button></nav><span class="edit-status" id="draftStatus">当前草稿</span></div>
 <section id="archView" aria-label="原车与移植布局及三维质心"></section>
 <section id="vehicleView" aria-label="车辆档案" hidden></section>

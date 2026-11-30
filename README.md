@@ -4,6 +4,8 @@
 
 **[下载双语离线版 / Download the offline app](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/index.html)**
 
+**第一次使用？** [中文操作指南](docs/USER_GUIDE.zh-CN.md) · [English user guide](docs/USER_GUIDE.en.md)。跟着 207 示例，先试四只轮圈各轻 1 kg，再比较加宽轮眉与增加后轮距。离线页面的工作区标签上方也可以展开快速指南。
+
 ### 从一个改动开始
 
 1. 下载上面的 HTML，用浏览器打开。右上角的 **中文 / English** 可以随时切换。
@@ -19,7 +21,7 @@
 
 Compare a stock car and a proposed modification, starting with the Peugeot 207 example or your own vehicle. The studio supports front-engine FWD, front-engine RWD and AWD, and mid-engine RWD. You can change engine orientation and component positions, isolate track width or unsprung mass, and compare center of gravity, axle loads, yaw inertia and quasi-static wheel loads under braking and cornering.
 
-Open the downloaded HTML in a browser and select **English** at the top right. To try one change, keep the same drivetrain in A and B, increase only B’s rear track by 40 mm, and inspect the inner and outer rear wheel loads. Use the sensitivity panel to see which estimated inputs matter. Save a version in the garage or export it as JSON to share.
+Open the downloaded HTML in a browser and select **English** at the top right. The quick guide sits above the workspace tabs. To try one change, keep the same drivetrain in A and B, increase only B’s rear track by 40 mm, and inspect the inner and outer rear wheel loads. Use the sensitivity panel to see which estimated inputs matter. Save a version in the garage or export it as JSON to share.
 
 ### 开发 / Development
 
