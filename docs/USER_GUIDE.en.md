@@ -1,8 +1,8 @@
 # Godslayer Layout Studio user guide
 
-[Download the offline app](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/index.html) · [中文操作指南](USER_GUIDE.zh-CN.md) · [Project home](../README.md)
+[Download the offline ZIP](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/downloads/Godslayer-Layout-Studio.zip) · [中文操作指南](USER_GUIDE.zh-CN.md) · [Project home](../README.md)
 
-Open the downloaded `index.html` in a browser. Select **English** at the top right. You can try the Peugeot 207 hatchback straight away and add your own vehicle later.
+Download and extract the ZIP (on Windows, right-click and choose **Extract All**). Open the extracted **index.html** in a browser. Select **English** at the top right. You can try the Peugeot 207 hatchback straight away and add your own vehicle later.
 
 | What do you want to find out? | Start here |
 | --- | --- |

@@ -2,13 +2,13 @@
 
 一款可以离线使用的中英文车辆布局计算器。以 2010 年东风标致 207 两厢为起点，也可以建立自己的车辆档案。把原车设为 A、改装设为 B，观察换动力布局、加宽轮距或减轻簧下质量后，三维质心、前后轴荷和四轮轮荷如何变化。
 
-**[下载双语离线版 / Download the offline app](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/index.html)**
+**[下载双语离线版 ZIP / Download offline ZIP](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/downloads/Godslayer-Layout-Studio.zip)**
 
 **第一次使用？** [中文操作指南](docs/USER_GUIDE.zh-CN.md) · [English user guide](docs/USER_GUIDE.en.md)。跟着 207 示例，先试四只轮圈各轻 1 kg，再比较加宽轮眉与增加后轮距。离线页面的工作区标签上方也可以展开快速指南。
 
 ### 从一个改动开始
 
-1. 下载上面的 HTML，用浏览器打开。右上角的 **中文 / English** 可以随时切换。
+1. 下载上面的 ZIP，在 Windows 里右键选择 **全部解压缩**，再双击解压目录里的 **index.html**。页面右上角可切换 **中文 / English**。
 2. 在「车辆档案」录入车型、轴距、前后轮距和已有的称重数据。在「布局对比」选择 A 和 B 的驱动布局，可比较 FF、FR、前置四驱和 MR。
 3. 想只试宽体，可以让 A、B 保持相同布局，把 B 的后轮距从 1,430 mm 调到 1,470 mm，再看「制动与轮荷」中的后轴内外轮。轮眉加宽量和轮距是两个独立输入。想试轻轮圈，可在「改装前后」只改簧下质量。
 4. 在「布局对比」查看估算参数的敏感性，再用「版本车库」保存方案或导出 JSON。草稿保存在当前浏览器，分享时可主动导出。
@@ -21,15 +21,15 @@
 
 Compare a stock car and a proposed modification, starting with the Peugeot 207 example or your own vehicle. The studio supports front-engine FWD, front-engine RWD and AWD, and mid-engine RWD. You can change engine orientation and component positions, isolate track width or unsprung mass, and compare center of gravity, axle loads, yaw inertia and quasi-static wheel loads under braking and cornering.
 
-Open the downloaded HTML in a browser and select **English** at the top right. The quick guide sits above the workspace tabs. To try one change, keep the same drivetrain in A and B, increase only B’s rear track by 40 mm, and inspect the inner and outer rear wheel loads. Use the sensitivity panel to see which estimated inputs matter. Save a version in the garage or export it as JSON to share.
+Download the ZIP above, extract it, and open **index.html** in a browser. Select **English** at the top right. The quick guide sits above the workspace tabs. To try one change, keep the same drivetrain in A and B, increase only B’s rear track by 40 mm, and inspect the inner and outer rear wheel loads. Use the sensitivity panel to see which estimated inputs matter. Save a version in the garage or export it as JSON to share.
 
 ### 开发 / Development
 
-The standalone [index.html](index.html) includes its scripts and styles. Edit the modules and template in [src](src/), then use Node.js 18 or later. No package installation is required.
+[下载整个源码仓库 / Download the source archive](https://github.com/xymooner/godslayer-layout-studio/archive/refs/heads/main.zip). The standalone [index.html](index.html) includes its scripts and styles. Edit the modules and template in [src](src/), then use Node.js 18 or later. No package installation is required.
 
 ```sh
-node build.mjs           # Rebuild the standalone index.html
-node build.mjs --check   # Check that the committed HTML matches the source
+node build.mjs           # Rebuild index.html and the downloadable offline ZIP
+node build.mjs --check   # Check both the standalone HTML and offline ZIP
 node --test test/studio.test.cjs
 node build.mjs --site    # Generate static pages with direct workspace links in dist/
 ```

@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { makeOfflineZip } from './scripts/offline-zip.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
@@ -12,10 +13,16 @@ const modules = new Map(await Promise.all(names.map(async name =>
 )));
 const page = template.replace(marker, (_, name) => modules.get(name));
 const option = process.argv[2];
+const downloads = join(root, 'downloads');
+const offlineFile = join(downloads, 'Godslayer-Layout-Studio.zip');
+const offlineZip = () => makeOfflineZip(Buffer.from(page, 'utf8'));
 
 if (option === '--check') {
   if (page !== await readFile(join(root, 'index.html'), 'utf8')) {
     throw new Error('index.html is out of date. Run node build.mjs.');
+  }
+  if (!(await readFile(offlineFile)).equals(offlineZip())) {
+    throw new Error('The downloadable ZIP is out of date. Run node build.mjs.');
   }
 } else if (option === '--site') {
   const routes = [
@@ -32,7 +39,9 @@ if (option === '--check') {
     await writeFile(join(dir, 'index.html'), html, 'utf8');
   }
 } else if (option === undefined) {
+  await mkdir(downloads, { recursive: true });
   await writeFile(join(root, 'index.html'), page, 'utf8');
+  await writeFile(offlineFile, offlineZip());
 } else {
   throw new Error('Usage: node build.mjs [--check | --site]');
 }
