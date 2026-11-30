@@ -1,8 +1,8 @@
 # 从一个改动开始 · 车辆布局设计台使用指南
 
-[下载双语离线版 ZIP](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/downloads/Godslayer-Layout-Studio.zip) · [English guide](USER_GUIDE.en.md) · [返回项目首页](../README.md)
+[获取单文件 HTML](https://github.com/xymooner/godslayer-layout-studio/blob/main/index.html) · [备用 ZIP](https://github.com/xymooner/godslayer-layout-studio/raw/refs/heads/main/downloads/Godslayer-Layout-Studio.zip) · [English guide](USER_GUIDE.en.md) · [返回项目首页](../README.md)
 
-下载 ZIP，在 Windows 里右键选择 **全部解压缩**，再双击解压目录里的 **index.html**。第一次可以直接用 207 两厢示例。选下面最接近你想做的那一件事，其他页面可以先放着。
+点上方的 **获取单文件 HTML**，在 GitHub 文件页右上角点 **↓ Download raw file**。双击下载好的 **index.html** 就能离线使用，无需解压。第一次可以直接用 207 两厢示例。选下面最接近你想做的那一件事，其他页面可以先放着。
 
 | 你想知道什么？ | 从哪里开始？ |
 | --- | --- |
